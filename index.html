@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日曜ラビリンス前夜祭｜ティム・バートン予習ガイド</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 物語・手描き感のある装飾英字 + 親しみやすい日本語フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0c0b12",
+            soot: "#151320",
+            parchment: "#f4efe4",
+            bone: "#c8c0d4",
+            chartreuse: "#b8eb5a",
+            violetmist: "#9b72f2",
+            dustyrose: "#e8788a",
+            lantern: "#f5b041",
+          },
+          fontFamily: {
+            display: ['"Fredoka"', '"Creepster"', '"Zen Maru Gothic"', "sans-serif"],
+            body: ['"Zen Maru Gothic"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ミッドナイトインク背景＋ランタン＆うずまきの淡い光彩 */
+    body {
+      background-color: #0c0b12;
+      color: #f4efe4;
+      font-family: "Zen Maru Gothic", sans-serif;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(155, 114, 242, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 90% 15%, rgba(184, 235, 90, 0.09) 0%, transparent 34%),
+        radial-gradient(circle at 80% 78%, rgba(232, 120, 138, 0.1) 0%, transparent 38%),
+        radial-gradient(circle at 25% 88%, rgba(245, 176, 65, 0.08) 0%, transparent 36%);
+      overflow-x: hidden;
+    }
+
+    /* バートン風の斜めストライプ */
+    .burton-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 239, 228, 0.1) 0px,
+        rgba(244, 239, 228, 0.1) 10px,
+        rgba(12, 11, 18, 0.78) 10px,
+        rgba(12, 11, 18, 0.78) 20px
+      );
+    }
+
+    /* 絵本・スケッチブック風のゆらぎ枠カード */
+    .storybook-card {
+      background: linear-gradient(165deg, rgba(28, 25, 43, 0.94), rgba(16, 14, 26, 0.96));
+      border: 1.8px solid rgba(244, 239, 228, 0.2);
+      border-radius: 24px 15px 25px 17px / 17px 25px 15px 24px;
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .storybook-card:hover {
+      border-color: rgba(184, 235, 90, 0.42);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.68),
+        0 0 24px rgba(155, 114, 242, 0.14);
+    }
+
+    /* 各映画カード */
+    .watch-card {
+      background: rgba(12, 11, 18, 0.65);
+      border: 1.5px dashed rgba(244, 239, 228, 0.24);
+      border-radius: 18px 13px 19px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .watch-card:hover {
+      border-style: solid;
+      border-color: rgba(155, 114, 242, 0.65);
+      background: rgba(34, 29, 54, 0.75);
+    }
+
+    /* 視聴済み状態 */
+    .watch-card.is-watched {
+      border-style: solid;
+      border-color: rgba(184, 235, 90, 0.52);
+      background: rgba(24, 38, 22, 0.55);
+    }
+
+    .watch-card.is-watched .watch-title {
+      text-decoration: line-through;
+      text-decoration-color: rgba(184, 235, 90, 0.85);
+      text-decoration-thickness: 2px;
+      color: #d9f5a3;
+    }
+
+    /* 手描き風チェックボックス */
+    .gothic-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px 6px 10px 7px;
+      border: 2px solid #c8c0d4;
+      background-color: #0c0b12;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.18s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    .gothic-check:hover {
+      border-color: #b8eb5a;
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .gothic-check:checked {
+      background-color: #b8eb5a;
+      border-color: #b8eb5a;
+      box-shadow: 0 0 14px rgba(184, 235, 90, 0.45);
+    }
+
+    .gothic-check:checked::after {
+      content: "✓";
+      color: #0c0b12;
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* 展開パネルのスムーズ表示 */
+    .detail-panel {
+      display: none;
+    }
+
+    .detail-panel.is-open {
+      display: block;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* うずまき＆コウモリの控えめなアニメーション */
+    @keyframes spinSpiral {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spiral-anim {
+      animation: spinSpiral 28s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .float-soft {
+      animation: floatSoft 4.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spiral-anim,
+      .float-soft,
+      .detail-panel {
+        animation: none !important;
+      }
+    }
+
+    /* 配信バッジ */
+    .tag-dplus {
+      background: rgba(155, 114, 242, 0.18);
+      color: #d2beff;
+      border: 1px solid rgba(155, 114, 242, 0.45);
+    }
+
+    .tag-hulu {
+      background: rgba(184, 235, 90, 0.16);
+      color: #cdeF83;
+      border: 1px solid rgba(184, 235, 90, 0.45);
+    }
+
+    .tag-rental {
+      background: rgba(245, 176, 65, 0.16);
+      color: #ffd485;
+      border: 1px solid rgba(245, 176, 65, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violetmist selection:text-ink">
+  <!-- トップストライプ -->
+  <div class="burton-stripe h-3 w-full border-b border-parchment/15"></div>
+
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- ==================== ヘッダー（同居人さんへの招待＆安心メッセージ） ==================== -->
+    <header class="storybook-card relative mb-8 overflow-hidden p-6 sm:p-8">
+      <!-- 背景うずまきSVG -->
+      <svg
+        class="spiral-anim pointer-events-none absolute -right-14 -top-14 h-48 w-48 text-violetmist/20 sm:h-64 sm:w-64"
+        viewBox="0 0 120 120"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M60 60 C60 54, 66 54, 66 60 C66 69, 53 69, 53 60 C53 46, 74 46, 74 60 C74 78, 45 78, 45 60 C45 37, 83 37, 83 60 C83 88, 36 88, 36 60 C36 27, 92 27, 92 60 C92 98, 27 98, 27 60"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- 小さな星＆コウモリ装飾SVG -->
+      <svg
+        class="float-soft pointer-events-none absolute bottom-4 right-6 hidden h-10 w-24 text-lantern/35 sm:block"
+        viewBox="0 0 120 44"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M18 22 C13 12, 5 11, 2 16 C6 17, 8 20, 7 24 C11 23, 15 24, 18 28 C21 24, 25 23, 29 24 C28 20, 30 17, 34 16 C31 11, 23 12, 18 22 Z" />
+        <polygon points="66,6 68.2,11.5 74,12 69.6,15.8 71,21.5 66,18.4 61,21.5 62.4,15.8 58,12 63.8,11.5" />
+        <circle cx="96" cy="24" r="2.5" />
+      </svg>
+
+      <div class="relative z-10 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-violetmist/50 bg-violetmist/20 px-3.5 py-1 text-xs font-bold text-parchment sm:text-sm">
+            <span>🌀</span> 今週の日曜：ティム・バートンの世界展（ラビリンス）
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-full border border-chartreuse/45 bg-chartreuse/15 px-3 py-1 text-xs font-bold text-chartreuse">
+            同居人さんへ・宿題ゼロの気楽な予習リスト
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl font-bold leading-tight tracking-tight text-parchment sm:text-4xl md:text-5xl">
+          日曜ラビリンス前夜祭<br class="sm:hidden" />
+          <span class="text-chartreuse">バートン予習</span>ガイド
+        </h1>
+
+        <div class="rounded-2xl border border-parchment/15 bg-ink/70 p-4 text-sm leading-relaxed text-bone sm:p-5 sm:text-base">
+          <p class="font-bold text-parchment">
+            「あーーちゃりちょこの人なんだ？」でも全然OK！むしろそこから一緒に入れるのが最高です。
+          </p>
+          <p class="mt-2">
+            日曜の<strong class="text-lantern">ラビリンス</strong>をふたりでより楽しく回るために、コメディ＆ファンタジー寄りの6本をゆるっと並べてみました。
+            テストや予習ノルマみたいなものではなく、<strong>「ながら視聴OK・途中離脱OK・流すだけでもOK」</strong>のBGM＆おやつのお供感覚でどうぞ！
+            観たあとに展示で<strong class="text-chartreuse">「あ！これ画面で見たやつだ！」</strong>と宝探しみたいに気づけたら大成功です。
+          </p>
+        </div>
+
+        <!-- 視聴カウンター -->
+        <div class="rounded-2xl border border-parchment/15 bg-ink/85 p-4">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sm font-bold">
+              <span class="text-chartreuse">🎞️ 予習カウンター：</span>
+              <span id="watched-count" class="text-parchment">0 / 6 本 観たよ</span>
+              <span id="watched-badge" class="rounded-lg bg-violetmist/25 px-2 py-0.5 text-xs text-bone">
+                0%
+              </span>
+            </div>
+            <button
+              id="reset-checks-btn"
+              type="button"
+              class="rounded-xl border border-parchment/25 bg-soot px-3 py-1.5 text-xs font-bold text-bone transition hover:border-dustyrose hover:text-dustyrose active:scale-95"
+            >
+              チェックを戻す
+            </button>
+          </div>
+          <div class="h-3 w-full overflow-hidden rounded-full border border-parchment/10 bg-soot">
+            <div
+              id="watched-bar"
+              class="h-full w-0 rounded-full bg-gradient-to-r from-violetmist via-dustyrose to-chartreuse transition-all duration-300"
+            ></div>
+          </div>
+          <p id="watched-encouragement" class="mt-2 text-xs text-bone">
+            観終わった作品にチェックを入れると、このブラウザに自動で残ります。
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 視聴場所まとめ（3つに分けてわかりやすく） -->
+    <section aria-label="視聴する配信サービス" class="storybook-card mb-8 p-5 sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-lg font-bold text-parchment sm:text-xl">
+          <span class="text-lantern">🎟️</span> どこで観られる？まとめ
+        </h2>
+        <span class="text-xs text-bone">※再生前に各サイトの配信状況だけちらっと確認してね</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <div class="rounded-2xl border border-violetmist/35 bg-ink/70 p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="tag-dplus rounded-full px-3 py-0.5 text-xs font-bold">Disney+</span>
+            <span class="text-xs font-bold text-violetmist">3本</span>
+          </div>
+          <ul class="space-y-1 text-sm text-parchment">
+            <li>・ナイトメアー・ビフォア・クリスマス</li>
+            <li>・フランケンウィニー</li>
+            <li>・シザーハンズ</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-chartreuse/35 bg-ink/70 p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="tag-hulu rounded-full px-3 py-0.5 text-xs font-bold">Hulu</span>
+            <span class="text-xs font-bold text-chartreuse">2本</span>
+          </div>
+          <ul class="space-y-1 text-sm text-parchment">
+            <li>・ビートルジュース</li>
+            <li>・コープスブライド</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-lantern/35 bg-ink/70 p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="tag-rental rounded-full px-3 py-0.5 text-xs font-bold">レンタルサイト</span>
+            <span class="text-xs font-bold text-lantern">1本</span>
+          </div>
+          <ul class="space-y-1 text-sm text-parchment">
+            <li>・ビッグ・フィッシュ</li>
+          </ul>
+          <p class="mt-2 text-xs text-bone">※お好きな配信サイトで単発レンタル</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- メインの視聴スケジュール -->
+    <main class="space-y-8">
+      <!-- ==================== 金曜 20:00〜23:00 ==================== -->
+      <section aria-labelledby="fri-title" class="storybook-card p-5 sm:p-7">
+        <div class="mb-5 flex flex-col justify-between gap-2 border-b border-parchment/15 pb-4 sm:flex-row sm:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-xl bg-violetmist/25 px-3 py-1 text-xs font-bold text-parchment">
+              <span>🕯️ 金曜夜（今日）</span>
+              <span>20:00〜23:00</span>
+            </div>
+            <h2 id="fri-title" class="mt-2 text-xl font-bold text-parchment sm:text-2xl">
+              まずは「歌・人形アニメ・ユーモア」で雰囲気つかみ
+            </h2>
+          </div>
+          <p class="text-xs text-bone sm:text-right">
+            軽めの2本なので、夜ごはんや片付けのお供にも◎
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- ナイトメアー・ビフォア・クリスマス -->
+          <article class="watch-card p-4 sm:p-5" data-movie-id="nbc">
+            <div class="flex items-start gap-3.5 sm:gap-4">
+              <input
+                type="checkbox"
+                id="movie-nbc"
+                class="gothic-check mt-0.5"
+                aria-label="ナイトメアー・ビフォア・クリスマスを視聴済みにする"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-lg bg-violetmist/20 px-2.5 py-0.5 text-xs font-bold text-parchment">
+                      20:00〜21:35頃（約93分）
+                    </span>
+                    <span class="tag-dplus rounded-full px-2.5 py-0.5 text-xs font-bold">
+                      Disney+
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                    aria-expanded="false"
+                    aria-controls="detail-nbc"
+                  >
+                    推し＆ながらポイント ＋
+                  </button>
+                </div>
+
+                <label for="movie-nbc" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment sm:text-xl">
+                  『ナイトメアー・ビフォア・クリスマス』
+                </label>
+                <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                  ハロウィンタウンの住人たちが、クリスマスを大勘違いして張り切るミュージカル＆コメディ。歌が多くてテンポがいいので、ながら見でも耳から世界観に入りやすい1本です。
+                </p>
+
+                <div id="detail-nbc" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                  <p><strong class="text-lantern">🎶 ながらポイント：</strong> 曲がキャッチーなので、画面をずっと見なくても「今どんなノリか」がすぐ伝わります。</p>
+                  <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> 人形を少しずつ動かして撮る「ストップモーション」の質感や、骸骨・カボチャ・ちょっとズレた怪物たちの造形に注目！</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- フランケンウィニー -->
+          <article class="watch-card p-4 sm:p-5" data-movie-id="frankenweenie">
+            <div class="flex items-start gap-3.5 sm:gap-4">
+              <input
+                type="checkbox"
+                id="movie-frankenweenie"
+                class="gothic-check mt-0.5"
+                aria-label="フランケンウィニーを視聴済みにする"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-lg bg-violetmist/20 px-2.5 py-0.5 text-xs font-bold text-parchment">
+                      21:45〜23:05頃（約78分）
+                    </span>
+                    <span class="tag-dplus rounded-full px-2.5 py-0.5 text-xs font-bold">
+                      Disney+
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                    aria-expanded="false"
+                    aria-controls="detail-frankenweenie"
+                  >
+                    推し＆ながらポイント ＋
+                  </button>
+                </div>
+
+                <label for="movie-frankenweenie" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment sm:text-xl">
+                  『フランケンウィニー』
+                </label>
+                <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                  モノクロの白と黒がシックでおしゃれな、少年と愛犬の物語。クラスメイトたちのクセが強くて笑えるコメディ要素もあり、不気味なのにどこかほっこりするバートンらしさが詰まっています。
+                </p>
+
+                <div id="detail-frankenweenie" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                  <p><strong class="text-lantern">🐾 ながらポイント：</strong> 約78分とサクッと観られる長さ。ワンコ（スパーキー）の愛らしさがとにかく癒やしです。</p>
+                  <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> モノクロの陰影や、個性豊かな子どもキャラたちの顔立ちを覚えておくと展示がさらに楽しくなります。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 土曜 11:00〜23:00 ==================== -->
+      <section aria-labelledby="sat-title" class="storybook-card p-5 sm:p-7">
+        <div class="mb-5 flex flex-col justify-between gap-2 border-b border-parchment/15 pb-4 sm:flex-row sm:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-xl bg-chartreuse/20 px-3 py-1 text-xs font-bold text-chartreuse">
+              <span>⚡ 土曜まるっと（明日）</span>
+              <span>11:00〜23:00・ながら視聴OK</span>
+            </div>
+            <h2 id="sat-title" class="mt-2 text-xl font-bold text-parchment sm:text-2xl">
+              休憩をはさみながら気楽に流す3ブロック
+            </h2>
+          </div>
+          <p class="text-xs text-bone sm:text-right">
+            途中で出かけたり昼寝したりしてもOK！観られる範囲で◎
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 第1ブロック -->
+          <div class="rounded-2xl border border-parchment/10 bg-ink/45 p-4 sm:p-5">
+            <h3 class="mb-3.5 flex flex-wrap items-center gap-2 text-base font-bold text-chartreuse sm:text-lg">
+              <span>🤡 第1ブロック（11:00〜15:00頃）</span>
+              <span class="text-parchment">：クセ強＆陽気なコメディ枠</span>
+            </h3>
+
+            <div class="space-y-3.5">
+              <!-- ビートルジュース -->
+              <article class="watch-card p-4" data-movie-id="beetlejuice">
+                <div class="flex items-start gap-3.5">
+                  <input
+                    type="checkbox"
+                    id="movie-beetlejuice"
+                    class="gothic-check mt-0.5"
+                    aria-label="ビートルジュースを視聴済みにする"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="rounded-lg bg-chartreuse/15 px-2.5 py-0.5 text-xs font-bold text-chartreuse">
+                          約92分
+                        </span>
+                        <span class="tag-hulu rounded-full px-2.5 py-0.5 text-xs font-bold">
+                          Hulu
+                        </span>
+                        <span class="rounded-full border border-dustyrose/45 bg-dustyrose/20 px-2.5 py-0.5 text-xs font-bold text-parchment">
+                          ★ ずっととっておいた1本！
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                        aria-expanded="false"
+                        aria-controls="detail-beetlejuice"
+                      >
+                        推し＆ながらポイント ＋
+                      </button>
+                    </div>
+
+                    <label for="movie-beetlejuice" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment">
+                      『ビートルジュース』
+                    </label>
+                    <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                      死後の世界のお役所仕事や、ハイテンションで騒動をかき回すビートルジュースが爆笑を誘うハイテンション・コメディ。「ちゃりちょこ」とはまた違う、悪趣味かわいいカオス感が味わえます。
+                    </p>
+
+                    <div id="detail-beetlejuice" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                      <p><strong class="text-lantern">🎪 ながらポイント：</strong> ながら見していても、急に画面がめちゃくちゃになって「えっ今なにした！？」とつい振り返っちゃう系です。</p>
+                      <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> 白黒ストライプ柄や、死後の世界の不思議なルール・造形をチェック！</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- コープスブライド -->
+              <article class="watch-card p-4" data-movie-id="corpsebride">
+                <div class="flex items-start gap-3.5">
+                  <input
+                    type="checkbox"
+                    id="movie-corpsebride"
+                    class="gothic-check mt-0.5"
+                    aria-label="コープスブライドを視聴済みにする"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="rounded-lg bg-chartreuse/15 px-2.5 py-0.5 text-xs font-bold text-chartreuse">
+                          約77分
+                        </span>
+                        <span class="tag-hulu rounded-full px-2.5 py-0.5 text-xs font-bold">
+                          Hulu
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                        aria-expanded="false"
+                        aria-controls="detail-corpsebride"
+                      >
+                        推し＆ながらポイント ＋
+                      </button>
+                    </div>
+
+                    <label for="movie-corpsebride" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment">
+                      『コープスブライド』
+                    </label>
+                    <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                      ちょっぴり気弱な新郎が、なぜか死者の国の花嫁と結婚してしまうことに…！？生者の世界はしっとりと、死者の世界は歌とダンスで陽気に描かれる楽しいファンタジー・コメディです。
+                    </p>
+
+                    <div id="detail-corpsebride" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                      <p><strong class="text-lantern">🎵 ながらポイント：</strong> 死者の国のパーティーシーンは音楽も華やかで、作業BGM感覚でも楽しいです。</p>
+                      <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> 死者の世界の色合いや、ユーモラスな骸骨キャラたちの表情に注目！</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 第2ブロック -->
+          <div class="rounded-2xl border border-parchment/10 bg-ink/45 p-4 sm:p-5">
+            <h3 class="mb-3.5 flex flex-wrap items-center gap-2 text-base font-bold text-violetmist sm:text-lg">
+              <span>✂️ 第2ブロック（15:30〜19:30頃）</span>
+              <span class="text-parchment">：ふしぎな切なさとユーモア枠</span>
+            </h3>
+
+            <article class="watch-card p-4" data-movie-id="edward">
+              <div class="flex items-start gap-3.5">
+                <input
+                  type="checkbox"
+                  id="movie-edward"
+                  class="gothic-check mt-0.5"
+                  aria-label="シザーハンズを視聴済みにする"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-lg bg-violetmist/20 px-2.5 py-0.5 text-xs font-bold text-parchment">
+                        約105分
+                      </span>
+                      <span class="tag-dplus rounded-full px-2.5 py-0.5 text-xs font-bold">
+                        Disney+
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                      aria-expanded="false"
+                      aria-controls="detail-edward"
+                    >
+                      推し＆ながらポイント ＋
+                    </button>
+                  </div>
+
+                  <label for="movie-edward" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment">
+                    『シザーハンズ』
+                  </label>
+                  <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                    両手がハサミの人造人間エドワードが、パステルカラーの明るい街にやってくる物語。植木や髪をハサミで整えるシュールな笑いと、周囲のちょっとおせっかいな人間模様、そして切ない余韻が魅力です。
+                  </p>
+
+                  <div id="detail-edward" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                    <p><strong class="text-lantern">✂️ ながらポイント：</strong> 街の人たちの噂話やリアクションがちょっと大げさでコミカル。夕方のまったり時間にぴったりです。</p>
+                    <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> カラフルなご近所の家並みと、黒くて繊細なエドワードのコントラスト！</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 第3ブロック -->
+          <div class="rounded-2xl border border-parchment/10 bg-ink/45 p-4 sm:p-5">
+            <h3 class="mb-3.5 flex flex-wrap items-center gap-2 text-base font-bold text-lantern sm:text-lg">
+              <span>🐟 第3ブロック（20:00〜23:00頃）</span>
+              <span class="text-parchment">：カラフルなほら話＆ファンタジー枠</span>
+            </h3>
+
+            <article class="watch-card p-4" data-movie-id="bigfish">
+              <div class="flex items-start gap-3.5">
+                <input
+                  type="checkbox"
+                  id="movie-bigfish"
+                  class="gothic-check mt-0.5"
+                  aria-label="ビッグ・フィッシュを視聴済みにする"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-lg bg-lantern/15 px-2.5 py-0.5 text-xs font-bold text-lantern">
+                        約125分
+                      </span>
+                      <span class="tag-rental rounded-full px-2.5 py-0.5 text-xs font-bold">
+                        レンタルサイト
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      class="toggle-detail-btn rounded-xl border border-parchment/20 bg-soot px-3 py-1 text-xs font-bold text-lantern transition hover:border-lantern"
+                      aria-expanded="false"
+                      aria-controls="detail-bigfish"
+                    >
+                      推し＆ながらポイント ＋
+                    </button>
+                  </div>
+
+                  <label for="movie-bigfish" class="watch-title mt-1.5 block cursor-pointer text-lg font-bold text-parchment">
+                    『ビッグ・フィッシュ』
+                  </label>
+                  <p class="mt-1.5 text-sm leading-relaxed text-bone">
+                    お父さんが語る「ありえないけど最高に面白い冒険のほら話」が、鮮やかで幻想的な世界として広がっていくファンタジー。「ちゃりちょこ」が好きな人にもスッと馴染みやすく、日曜のラビリンス前に気分がふわっと温まります。
+                  </p>
+
+                  <div id="detail-bigfish" class="detail-panel mt-3 rounded-xl border border-lantern/25 bg-soot/90 p-3.5 text-xs leading-relaxed text-parchment sm:text-sm">
+                    <p><strong class="text-lantern">🎈 ながらポイント：</strong> ほら話パートのワクワク感が軽快！ちょっと長めなので、おやつや飲み物を用意して気楽にどうぞ。</p>
+                    <p class="mt-1.5"><strong class="text-chartreuse">🔍 日曜ラビリンスの宝探し：</strong> サーカスや不思議な森など、想像力がふくらむカラフルな世界観！</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 日曜ラビリンス持ち物・楽しみ方メモ ==================== -->
+      <section aria-labelledby="sunday-card-title" class="storybook-card p-5 sm:p-7">
+        <div class="mb-4 flex items-center gap-2.5">
+          <span class="float-soft text-2xl">🗝️</span>
+          <h2 id="sunday-card-title" class="text-xl font-bold text-parchment sm:text-2xl">
+            日曜ラビリンス持ち物・楽しみ方メモ（ふたり用）
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-parchment/15 bg-ink/65 p-4">
+            <p class="text-xs font-bold text-chartreuse">👕 服装・テーマどうする？</p>
+            <p class="mt-1 text-sm leading-relaxed text-parchment">
+              黒系コーデや、ちょっとシマシマ・差し色を入れていくのも気分上がりそう！歩きやすい靴はマストで。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-parchment/15 bg-ink/65 p-4">
+            <p class="text-xs font-bold text-violetmist">👀 展示での楽しみ方</p>
+            <p class="mt-1 text-sm leading-relaxed text-parchment">
+              「あ、これ画面で見たやつだ！」「この顔つき好き！」と指さし＆感想シェアしながら宝探し感覚で回ろう。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-parchment/15 bg-ink/65 p-4">
+            <p class="text-xs font-bold text-lantern">🎒 持ち物チェック</p>
+            <p class="mt-1 text-sm leading-relaxed text-parchment">
+              スマホの充電・モバイルバッテリー、チケット情報、水分。館内の温度差対策に羽織ものがあると安心。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-parchment/15 bg-ink/65 p-4">
+            <p class="text-xs font-bold text-dustyrose">☕ 回ったあとの余韻</p>
+            <p class="mt-1 text-sm leading-relaxed text-parchment">
+              「どれが一番印象に残った？」「次どれ観たい？」と感想を語り合うお茶タイムまでセットで楽しもう。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 共有用メモ・ひとこと欄 ==================== -->
+      <section aria-labelledby="shared-memo-title" class="storybook-card p-5 sm:p-7">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="shared-memo-title" class="flex items-center gap-2 text-lg font-bold text-parchment sm:text-xl">
+            <span class="text-dustyrose">✍️</span> 共有用メモ・ひとこと
+          </h2>
+          <span id="memo-status" class="text-xs text-chartreuse">自動保存ON</span>
+        </div>
+        <p class="mb-3 text-xs text-bone sm:text-sm">
+          「今日20時半スタートにする？」「ポテチとチョコ買っておくね」「これ面白かった！」など、自由に書き残せるメモ欄です。
+        </p>
+
+        <textarea
+          id="shared-memo-input"
+          rows="3"
+          placeholder="例：今日は20:15くらいからNBC流そう〜！明日の昼は買い出しついでにビートルジュース再生予定。"
+          class="w-full rounded-2xl border border-parchment/25 bg-ink/80 p-3.5 text-sm leading-relaxed text-parchment placeholder-bone/50 focus:border-chartreuse focus:outline-none"
+        ></textarea>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="mt-10 pb-6 text-center text-xs text-bone">
+      <p>ゆるっと予習して、日曜のラビリンスをふたりで思いっきり楽しみましょう ✨</p>
+    </footer>
+  </div>
+
+  <!-- ボトムストライプ -->
+  <div class="burton-stripe h-3 w-full border-t border-parchment/15"></div>
+
+  <script>
+    /**
+     * 同居人さん共有版・予習ガイドのインタラクション制御
+     * - 視聴チェック状態と共有メモを localStorage に保存・復元
+     * - 「推し＆ながらポイント」の開閉トグル
+     */
+    (function () {
+      const CHECK_STORAGE_KEY = "burton_roommate_checks_v1";
+      const MEMO_STORAGE_KEY = "burton_roommate_memo_v1";
+
+      const checkboxes = Array.from(document.querySelectorAll(".gothic-check"));
+      const countEl = document.getElementById("watched-count");
+      const badgeEl = document.getElementById("watched-badge");
+      const barEl = document.getElementById("watched-bar");
+      const encouragementEl = document.getElementById("watched-encouragement");
+      const resetBtn = document.getElementById("reset-checks-btn");
+      const memoInput = document.getElementById("shared-memo-input");
+      const memoStatus = document.getElementById("memo-status");
+      const detailButtons = Array.from(document.querySelectorAll(".toggle-detail-btn"));
+
+      const totalMovies = checkboxes.length;
+
+      function getEncouragement(watched) {
+        if (watched === 0) {
+          return "観終わった作品にチェックを入れると、このブラウザに自動で残ります。";
+        }
+        if (watched <= 2) {
+          return "いい感じ！バートン特有のクセや世界観の空気がつかめてきたはず。";
+        }
+        if (watched < totalMovies) {
+          return "順調〜！日曜のラビリンスで「あ、これ画面で見た！」が増えますね。";
+        }
+        return "全6本コンプリート！日曜のラビリンスをふたりで思いっきり満喫できます🎉";
+      }
+
+      function renderProgress() {
+        try {
+          let watched = 0;
+          checkboxes.forEach((cb) => {
+            const card = cb.closest(".watch-card");
+            if (cb.checked) {
+              watched += 1;
+              if (card) card.classList.add("is-watched");
+            } else if (card) {
+              card.classList.remove("is-watched");
+            }
+          });
+
+          const pct = totalMovies > 0 ? Math.round((watched / totalMovies) * 100) : 0;
+          if (countEl) countEl.textContent = `${watched} / ${totalMovies} 本 観たよ`;
+          if (badgeEl) badgeEl.textContent = `${pct}%`;
+          if (barEl) barEl.style.width = `${pct}%`;
+          if (encouragementEl) encouragementEl.textContent = getEncouragement(watched);
+        } catch (err) {
+          console.error("進捗の描画に失敗しました:", err);
+        }
+      }
+
+      function saveChecks() {
+        try {
+          const map = {};
+          checkboxes.forEach((cb) => {
+            const card = cb.closest(".watch-card");
+            const id = card ? card.dataset.movieId : cb.id;
+            map[id] = Boolean(cb.checked);
+          });
+          localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(map));
+        } catch (err) {
+          console.warn("チェック状態の保存をスキップしました:", err);
+        }
+      }
+
+      function loadChecks() {
+        try {
+          const raw = localStorage.getItem(CHECK_STORAGE_KEY);
+          if (!raw) return;
+          const map = JSON.parse(raw);
+          if (!map || typeof map !== "object") return;
+
+          checkboxes.forEach((cb) => {
+            const card = cb.closest(".watch-card");
+            const id = card ? card.dataset.movieId : cb.id;
+            if (Object.prototype.hasOwnProperty.call(map, id)) {
+              cb.checked = Boolean(map[id]);
+            }
+          });
+        } catch (err) {
+          console.warn("チェック状態の復元に失敗しました:", err);
+        }
+      }
+
+      function loadMemo() {
+        if (!memoInput) return;
+        try {
+          const savedMemo = localStorage.getItem(MEMO_STORAGE_KEY);
+          if (typeof savedMemo === "string") {
+            memoInput.value = savedMemo;
+          }
+        } catch (err) {
+          console.warn("共有メモの復元に失敗しました:", err);
+        }
+      }
+
+      function saveMemo() {
+        if (!memoInput) return;
+        try {
+          localStorage.setItem(MEMO_STORAGE_KEY, memoInput.value);
+          if (memoStatus) {
+            memoStatus.textContent = "保存しました ✓";
+            window.clearTimeout(saveMemo._timer);
+            saveMemo._timer = window.setTimeout(() => {
+              memoStatus.textContent = "自動保存ON";
+            }, 1400);
+          }
+        } catch (err) {
+          console.warn("共有メモの保存をスキップしました:", err);
+        }
+      }
+
+      // チェックイベント
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          saveChecks();
+          renderProgress();
+        });
+      });
+
+      // リセットボタン
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+          });
+          saveChecks();
+          renderProgress();
+        });
+      }
+
+      // 「推し＆ながらポイント」展開ボタン
+      detailButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("aria-controls");
+          const panel = targetId ? document.getElementById(targetId) : null;
+          if (!panel) return;
+
+          const isOpen = panel.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          btn.textContent = isOpen ? "推し＆ながらポイント －" : "推し＆ながらポイント ＋";
+        });
+      });
+
+      // 共有メモ入力イベント
+      if (memoInput) {
+        memoInput.addEventListener("input", saveMemo);
+      }
+
+      // 初期セットアップ
+      loadChecks();
+      renderProgress();
+      loadMemo();
+    })();
+  </script>
+</body>
+</html>
